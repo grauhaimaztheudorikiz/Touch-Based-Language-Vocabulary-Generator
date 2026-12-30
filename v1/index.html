@@ -1,1 +1,136 @@
-ummm
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#abad4b">
+  <title>Nerisian A · Word Generator</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="brand"><div class="mark">N</div><div><small>Language workshop</small><strong>Nerisian A</strong></div></div>
+      <div class="local-note">Your vocabulary is saved on this device</div>
+    </div>
+    <section class="hero" aria-labelledby="title">
+      <div><p class="eyebrow">A touch based language</p><h1 id="title">Nerisian A<br>Word Generator</h1></div>
+      <div class="hero-count"><strong id="hero-count">0</strong><span>words in your vocabulary</span></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Word generator sections">
+      <button class="tab" role="tab" id="tab-generate" aria-controls="panel-generate" aria-selected="true">✳ <span>Words</span></button>
+      <button class="tab" role="tab" id="tab-morphemes" aria-controls="panel-morphemes" aria-selected="false">◇ <span>Morphemes</span></button>
+      <button class="tab" role="tab" id="tab-names" aria-controls="panel-names" aria-selected="false">✧ <span>Names</span></button>
+      <button class="tab" role="tab" id="tab-human" aria-controls="panel-human" aria-selected="false">⇢ <span>Human Loan Words</span></button>
+      <button class="tab" role="tab" id="tab-vocabulary" aria-controls="panel-vocabulary" aria-selected="false">▤ <span>Vocabulary</span><span class="count" id="tab-count">0</span></button>
+      <button class="tab" role="tab" id="tab-notepad" aria-controls="panel-notepad" aria-selected="false">▧ <span>Notepad</span></button>
+      <button class="tab" role="tab" id="tab-letters" aria-controls="panel-letters" aria-selected="false">⌁ <span>List of Letters</span></button>
+      <button class="tab" role="tab" id="tab-origins" aria-controls="panel-origins" aria-selected="false">⚙ <span>Origin Settings</span></button>
+    </nav>
+
+    <section class="content active" id="panel-generate" role="tabpanel" aria-labelledby="tab-generate">
+      <div class="generator-layout">
+        <section class="panel">
+          <div class="panel-head">
+          <div><h2 class="panel-title">Generated Words</h2><p class="panel-subtitle" id="batch-summary">Your next set of Nerisian A roots</p><button class="display-toggle" type="button" data-display-horizontal aria-pressed="false">Display Horizontally <span aria-hidden="true"></span></button><label class="display-size">Letter Size <input type="range" min="12" max="40" step="2" value="22" data-display-size><output data-display-size-value>22</output></label></div>
+            <div class="batch-controls"><label for="batch-size">Roots</label><input id="batch-size" type="number" min="1" max="500" value="20"><button class="primary" id="generate">Generate batch&nbsp; →</button></div>
+          </div>
+          <div class="word-list" id="generated-list"></div>
+        </section>
+        <aside class="panel settings" id="generation-settings">
+          <div class="settings-title-row"><h2>Generation Settings</h2><button class="reset-settings" id="reset-settings" type="button">Reset</button></div><p class="hint">Set how often each source appears. Weights are converted to a share of the next batch.</p>
+          <div class="setting native" data-origin="native"><div class="setting-head"><label for="range-native"><span class="origin-dot"></span>Native roots</label><input id="value-native" type="number" min="0" max="100" value="100" aria-label="Native roots weight"></div><input id="range-native" type="range" min="0" max="100" value="100"><div class="setting-summary"><span>0</span><span id="share-native">79%</span><span>100</span></div></div>
+          <div class="setting sub1" data-origin="sub1"><div class="setting-head"><label for="range-sub1"><span class="origin-dot sub1"></span>Substrate 1</label><input id="value-sub1" type="number" min="0" max="100" value="20" aria-label="Substrate 1 weight"></div><input id="range-sub1" type="range" min="0" max="100" value="20"><div class="setting-summary"><span>0</span><span id="share-sub1">16%</span><span>100</span></div></div>
+          <div class="setting sub2" data-origin="sub2"><div class="setting-head"><label for="range-sub2"><span class="origin-dot sub2"></span>Substrate 2</label><input id="value-sub2" type="number" min="0" max="100" value="7" aria-label="Substrate 2 weight"></div><input id="range-sub2" type="range" min="0" max="100" value="7"><div class="setting-summary"><span>0</span><span id="share-sub2">5%</span><span>100</span></div></div>
+          <div class="divider"></div>
+          <label class="toggle-row"><input id="unknown-toggle" type="checkbox" checked><span class="switch" aria-hidden="true"></span><span><span class="toggle-title">Words of unknown origin</span><span class="toggle-help">Show “unknown origin” when a root fits more than one source’s rules.</span></span></label>
+          <div class="weight-note" id="weight-note">Shares: 79% native · 16% Substrate 1 · 5% Substrate 2</div>
+          <div class="notice" id="notice" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content" id="panel-morphemes" role="tabpanel" aria-labelledby="tab-morphemes">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">Generated Morphemes</h2><p class="panel-subtitle" id="morpheme-summary">Native sequences of one or two thigemes</p><button class="display-toggle" type="button" data-display-horizontal aria-pressed="false">Display Horizontally <span aria-hidden="true"></span></button><label class="display-size">Letter Size <input type="range" min="12" max="40" step="2" value="22" data-display-size><output data-display-size-value>22</output></label></div>
+          <div class="batch-controls"><label for="morpheme-count">Morphemes</label><input id="morpheme-count" type="number" min="1" max="500" value="20"><button class="primary" id="generate-morphemes">Generate batch&nbsp; →</button></div>
+        </div>
+        <div class="word-list" id="morpheme-list"></div>
+      </section>
+    </section>
+
+    <section class="content" id="panel-names" role="tabpanel" aria-labelledby="tab-names">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">Generated names</h2><p class="panel-subtitle" id="name-summary">Compound names made from two different roots</p><button class="display-toggle" type="button" data-display-horizontal aria-pressed="false">Display Horizontally <span aria-hidden="true"></span></button><label class="display-size">Letter Size <input type="range" min="12" max="40" step="2" value="22" data-display-size><output data-display-size-value>22</output></label></div>
+          <div class="batch-controls"><label for="name-count">Names</label><input id="name-count" type="number" min="1" max="200" value="20"><button class="primary" id="generate-names">Generate names&nbsp; →</button></div>
+        </div>
+        <div class="name-toggle-panel">
+          <label class="toggle-row"><input id="same-origin-toggle" type="checkbox" checked><span class="switch" aria-hidden="true"></span><span><span class="toggle-title">Only use root words of the same origin</span><span class="toggle-help">When on, both roots in a compound name come from the same source.</span></span></label>
+        </div>
+        <div class="word-list" id="name-list"></div>
+      </section>
+      <div id="names-settings-mount"></div>
+    </section>
+
+    <section class="content" id="panel-vocabulary" role="tabpanel" aria-labelledby="tab-vocabulary">
+      <section class="panel">
+        <div class="panel-head vocab-head"><div><h2 class="panel-title">Your vocabulary</h2><p class="panel-subtitle">Save roots and add your own translations.</p><button class="display-toggle" type="button" data-display-horizontal aria-pressed="false">Display Horizontally <span aria-hidden="true"></span></button><label class="display-size">Letter Size <input type="range" min="12" max="40" step="2" value="22" data-display-size><output data-display-size-value>22</output></label></div><button class="secondary" id="export-vocab">Export vocabulary</button></div>
+        <form class="add-form" id="add-form"><input id="new-word" type="text" placeholder="Romanization (e.g. lgl)" aria-label="Word in Nguyen-Reclamación romanization" autocomplete="off" spellcheck="false"><input id="new-translation" type="text" placeholder="Translation (optional)" aria-label="Optional translation"><button class="primary" type="submit">Add word&nbsp; +</button></form>
+        <div class="validation" id="validation" role="alert"></div>
+        <div id="vocab-list"></div>
+      </section>
+    </section>
+
+    <section class="content" id="panel-letters" role="tabpanel" aria-labelledby="tab-letters">
+      <section class="panel">
+        <div class="panel-head"><div><h2 class="panel-title">List of Letters</h2></div></div>
+        <div class="table-wrap"><table class="letter-table"><thead><tr><th>Nerisian A script</th><th>Nguyen-Reclamación</th><th>Utula-Schmid</th><th>Williams-Nakamura</th><th>Touch description</th></tr></thead><tbody id="letters-table"></tbody></table></div>
+      </section>
+    </section>
+    <section class="content" id="panel-human" role="tabpanel" aria-labelledby="tab-human">
+      <section class="panel">
+        <div class="panel-head"><div><h2 class="panel-title">Human Loan Words</h2><p class="panel-subtitle">Convert a human language word into Nerisian A romanization.</p></div></div>
+        <p class="loan-instructions">Use this feature to add proper nouns such as names, as well as words that would not have existed in Nerisian A vocabulary prior to contact with humans.</p>
+        <form class="loan-form" id="loan-form">
+          <input id="human-word" type="text" placeholder="Word in a human language" aria-label="Human language word" autocomplete="off">
+          <div class="loan-preview" id="loan-preview">Nerisian A romanization: <strong>—</strong></div>
+          <button class="primary" type="submit">Convert and add&nbsp; →</button>
+        </form>
+        <div class="loan-error" id="loan-error" role="status"></div>
+      </section>
+    </section>
+    <section class="content" id="panel-origins" role="tabpanel" aria-labelledby="tab-origins">
+      <section class="panel">
+        <div class="panel-head"><div><h2 class="panel-title">Origin Settings</h2><p class="panel-subtitle">Adjust repetition and thigeme frequency for each source.</p></div></div>
+        <div class="origin-settings-grid" id="origin-settings"></div>
+      </section>
+    </section>
+    <section class="content" id="panel-notepad" role="tabpanel" aria-labelledby="tab-notepad">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2 class="panel-title">Notepad</h2><p class="panel-subtitle">Type letter keys, use space for a dot, and enter to start a column.</p></div>
+          <div class="notepad-actions"><button class="secondary" id="toggle-keyboard" type="button" aria-expanded="false" aria-controls="notepad-keyboard">Show Keyboard</button><button class="secondary" id="toggle-input" type="button" aria-expanded="false" aria-controls="notepad-input">Show Input</button><button class="secondary" id="toggle-romanizations" type="button" aria-expanded="false" aria-controls="notepad-romanizations">Show Other Romanizations</button><button class="secondary" id="clear-notepad" type="button">Clear</button></div>
+        </div>
+        <div class="notepad-controls"><label for="notepad-size">Letter Size</label><input id="notepad-size" type="range" min="16" max="64" step="4" value="40"><output id="size-value" for="notepad-size">40</output></div>
+        <div class="notepad-controls"><label for="notepad-letter-spacing">Letter Spacing</label><input id="notepad-letter-spacing" type="range" min="0" max="32" value="8"><output id="letter-spacing-value" for="notepad-letter-spacing">8</output></div>
+        <div class="notepad-controls"><label for="notepad-line-spacing">Line Spacing</label><input id="notepad-line-spacing" type="range" min="0" max="64" value="20"><output id="line-spacing-value" for="notepad-line-spacing">20</output></div>
+        <div class="notepad-keyboard" id="notepad-keyboard" hidden></div>
+        <label class="notepad-raw" id="notepad-raw" hidden>Raw text<textarea id="notepad-input" rows="4" spellcheck="false" placeholder="Type or paste text here"></textarea></label>
+        <div class="notepad-romanizations" id="notepad-romanizations" hidden>
+          <div><strong>Utula-Schmid</strong><pre id="notepad-utula"></pre></div>
+          <div><strong>Williams-Nakamura</strong><pre id="notepad-williams"></pre></div>
+        </div>
+        <div class="notepad-scroll" id="notepad-scroll"><canvas id="notepad-canvas" tabindex="0" aria-label="Nerisian A vertical writing canvas"></canvas></div>
+        <p class="notepad-help">Click the text to move the cursor. Backspace or Delete removes the preceding letter and also removes a column break at the cursor. Scroll right to follow additional columns.</p>
+      </section>
+    </section>
+    <div class="footer">Nerisian A · Nguyen-Reclamación romanization<br><br>Message Grauhaimaz with any questions or feedback!</div>
+  </main>
+
+  <script src="./app.js"></script>
+  <script src="./notepad.js"></script>
+</body>
+</html>
