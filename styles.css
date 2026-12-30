@@ -223,6 +223,9 @@
     .letter-weight { display:grid; grid-template-columns:25px minmax(0,1fr) 28px; gap:8px; align-items:center; margin:11px 0; }
     .letter-weight label { font:700 16px "Times New Roman", Times, serif; }
     .letter-weight output { font-size:10px; color:var(--muted); text-align:right; }
+    .strength-weight { grid-template-columns:52px minmax(0,1fr) 28px; }
+    .strength-weight label { font-family:inherit; font-size:12px; font-weight:600; }
+    .strength-weight input { width:85%; min-width:0; justify-self:start; }
     .notepad-controls { display:flex; align-items:center; gap:12px; padding:17px 20px; font-size:12px; }
     .notepad-controls input { max-width:220px; }
     .notepad-keyboard { display:flex; flex-wrap:wrap; gap:6px; padding:12px 20px; border-top:1px solid var(--line); }
@@ -276,7 +279,8 @@
       .script-word.vertical-script { --vertical-size:20px; gap:3px; }
       .vocab-row .vertical-script { --vertical-size:18px; }
     }
-    :root { --display-glyph-size:22px; }
+    :root { --display-glyph-size:22px; --dot-radius:3px; }
+    .thigeme-dot { r:var(--dot-radius); }
     .display-size { display:flex; align-items:center; gap:8px; margin-top:4px; color:var(--muted); font-size:11px; font-weight:650; }
     .display-size input { width:90px; }
     .display-size output { min-width:20px; }
@@ -310,4 +314,14 @@
     .origin-card-head h3 { color:var(--origin-color); }
     .origin-card[data-origin-card="native"] input[type=range] { accent-color:var(--moss-dark); }
     .origin-card[data-origin-card="sub2"] input[type=range] { accent-color:#548777; }
+    .origin-ranges { margin-top:14px; padding:0 10px 10px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.45); }
+    .range-field { display:inline-flex; align-items:center; gap:5px; margin:3px 8px 3px 0; font-size:11px; color:var(--muted); }
+    .range-field input { width:56px; padding:5px; border:1px solid var(--line); border-radius:6px; background:white; color:var(--ink); }
+    .range-note { font-size:11px; line-height:1.4; color:var(--muted); margin:4px 0; }
+    .possible-count { display:grid; gap:2px; margin:5px 0; font-size:11px; color:var(--origin-color); overflow-wrap:anywhere; }
+    .possible-count small { color:var(--muted); font-size:10px; }
+    .notepad-strength { display:flex; align-items:center; gap:6px; font-size:12px; }
+    .notepad-strength select { border:1px solid var(--line); border-radius:6px; padding:5px; background:white; color:var(--ink); }
+    .notepad-random { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 20px 14px; }
+    #notepad-random-status { color:var(--muted); font-size:11px; }
   
