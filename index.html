@@ -104,19 +104,26 @@
     </section>
     <section class="content" id="panel-origins" role="tabpanel" aria-labelledby="tab-origins">
       <section class="panel">
-        <div class="panel-head"><div><h2 class="panel-title">Origin Settings</h2><p class="panel-subtitle">Adjust repetition and thigeme frequency for each source.</p></div></div>
+          <div class="panel-head"><div><h2 class="panel-title">Origin Settings</h2><p class="panel-subtitle">Adjust word length, morae, repetition, and thigeme frequency for each source.</p></div></div>
         <div class="origin-settings-grid" id="origin-settings"></div>
       </section>
     </section>
     <section class="content" id="panel-notepad" role="tabpanel" aria-labelledby="tab-notepad">
       <section class="panel">
         <div class="panel-head">
-          <div><h2 class="panel-title">Notepad</h2><p class="panel-subtitle">Type letter keys, use space for a dot, and enter to start a column.</p></div>
+           <div><h2 class="panel-title">Notepad</h2><p class="panel-subtitle">Type letter keys, use 0, 1, or 2 to change the preceding letter’s strength, and enter to start a column.</p></div>
           <div class="notepad-actions"><button class="secondary" id="toggle-keyboard" type="button" aria-expanded="false" aria-controls="notepad-keyboard">Show Keyboard</button><button class="secondary" id="toggle-input" type="button" aria-expanded="false" aria-controls="notepad-input">Show Input</button><button class="secondary" id="toggle-romanizations" type="button" aria-expanded="false" aria-controls="notepad-romanizations">Show Other Romanizations</button><button class="secondary" id="clear-notepad" type="button">Clear</button></div>
         </div>
         <div class="notepad-controls"><label for="notepad-size">Letter Size</label><input id="notepad-size" type="range" min="16" max="64" step="4" value="40"><output id="size-value" for="notepad-size">40</output></div>
         <div class="notepad-controls"><label for="notepad-letter-spacing">Letter Spacing</label><input id="notepad-letter-spacing" type="range" min="0" max="32" value="8"><output id="letter-spacing-value" for="notepad-letter-spacing">8</output></div>
         <div class="notepad-controls"><label for="notepad-line-spacing">Line Spacing</label><input id="notepad-line-spacing" type="range" min="0" max="64" value="20"><output id="line-spacing-value" for="notepad-line-spacing">20</output></div>
+        <div class="notepad-controls"><label for="notepad-dot-size">Dot Size</label><input id="notepad-dot-size" type="range" min="50" max="200" step="5" value="100"><output id="dot-size-value" for="notepad-dot-size">100%</output></div>
+        <div class="notepad-random" aria-label="Random insertion">
+          <button class="secondary" type="button" data-random-insert="thigeme">Random Thigeme</button>
+          <button class="secondary" type="button" data-random-insert="word">Random Word</button>
+          <button class="secondary" type="button" data-random-insert="name">Random Name</button>
+          <span id="notepad-random-status" role="status"></span>
+        </div>
         <div class="notepad-keyboard" id="notepad-keyboard" hidden></div>
         <label class="notepad-raw" id="notepad-raw" hidden>Raw text<textarea id="notepad-input" rows="4" spellcheck="false" placeholder="Type or paste text here"></textarea></label>
         <div class="notepad-romanizations" id="notepad-romanizations" hidden>
